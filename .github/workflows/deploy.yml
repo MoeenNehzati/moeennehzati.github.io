@@ -74,14 +74,21 @@ jobs:
         with:
           ruby-version: "3.2.11"
           bundler-cache: true
-      - name: Build CV 📄
-        # The site serves CV/_build/cv.pdf, which is not committed: it is
-        # compiled here so it can never drift from cv.tex or papers.bib.
+      - name: Build CVs 📄
+        # Build every variant; only part-time-cv.pdf is included in the website.
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: CV
           root_file: cv.tex
-          args: -pdf -outdir=_build -interaction=nonstopmode -halt-on-error
+          args: -pdf -outdir=_build -interaction=nonstopmode -halt-on-error -jobname=part-time-cv
+          extra_system_packages: make
+          post_compile: make -j4
+      - name: Save CV PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: cvs
+          path: CV/_build/*.pdf
+          if-no-files-found: error
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:

@@ -1,6 +1,8 @@
-# One CV source, five outputs
+# One CV source, all application variants
 
-Run `make -C CV` from the repository root to regenerate the public CV and all four application profiles. Run `make -C CV cv-genetics` (or another profile name) to rebuild just one. PDFs are written under `CV/_build/` and are not committed.
+Run `make -C CV` from the repository root to regenerate the public CV and all application variants. Run `make -C CV full-time-cv-genetics` (or another output name without `.pdf`) to rebuild just one. PDFs are written under `CV/_build/` and are not committed.
+
+Every profile, including the general CV, has a `full-time-` version with expected graduation in **Spring 2027** and a `part-time-` version with graduation in **2028**. These prefixes distinguish application versions; they do not describe enrollment status. Only prefixed outputs are generated. The website serves `part-time-cv.pdf`.
 
 ## Edit content once
 
@@ -8,7 +10,7 @@ Run `make -C CV` from the repository root to regenerate the public CV and all fo
 - `_bibliography/papers.bib`: papers and software, including descriptions, links, dates, authors, and publication status.
 - `CV/profiles.tex`: presentation rules only: section order, interest order, and which existing entries come first.
 
-The default `cv.tex` remains the website entry point. The four two-line `cv-*.tex` files select a profile and load that same source; never copy CV content into them.
+The default `cv.tex` remains the website entry point. The four two-line `cv-*.tex` files select a profile and load that same source; never copy CV content into them. The Makefile builds both graduation variants from those same entry points, overriding only the graduation year and note for full-time applications.
 
 ## New papers and repositories
 
@@ -16,16 +18,16 @@ Add each paper or software project once to `papers.bib`, just as for the website
 
 A GitHub repository is not imported merely because it exists: register it once in the shared bibliography. This avoids listing unfinished or irrelevant repositories automatically.
 
-These initial profiles retain the existing prose and all papers/projects. Any later contribution explanations should be edited in the shared source, not separately in four PDFs. Content edits can change page count; review generated PDFs before applying. The website deployment still builds only the general CV. `_config.yml` explicitly excludes application CV entry points, profiles, documentation, build/check tooling, and generated `cv-*` outputs from the published site. The public `CV/_build/cv.pdf` remains included. These exclusions also apply when building the site locally after generating every CV. Repository files are still visible to anyone who can access the Git repository; this is a publishing exclusion, not private storage.
+These profiles retain the existing prose and all papers/projects. Any later contribution explanations should be edited in the shared source. Content edits can change page count; review generated PDFs before applying. On pushes and pull requests covered by the deployment workflow (including bibliography and CV changes), CI regenerates every CV and saves the PDFs in a downloadable `cvs` artifact on the workflow run. Only the general part-time CV is published on the website. `_config.yml` explicitly excludes application CV entry points, profiles, documentation, build/check tooling, and generated `cv-*`, `full-time-*`, and `part-time-*` outputs from the published site, with `CV/_build/part-time-cv.pdf` explicitly included as the sole exception. These exclusions also apply when building the site locally after generating every CV. Repository files and workflow artifacts remain accessible to those with repository access; this is a website publishing exclusion, not private storage.
 
-| Output | Emphasis |
-| --- | --- |
-| `cv.pdf` | General website CV |
-| `cv-ml.pdf` | Mathematical ML / optimization |
-| `cv-econ-ai.pdf` | Economics / AI |
-| `cv-genetics.pdf` | Statistical genetics / scientific computing |
-| `cv-quant.pdf` | Quantitative research |
+| Full-time output (Spring 2027) | Part-time output (2028) | Emphasis |
+| --- | --- | --- |
+| `full-time-cv.pdf` | `part-time-cv.pdf` | General CV (part-time version on website) |
+| `full-time-cv-ml.pdf` | `part-time-cv-ml.pdf` | Mathematical ML / optimization |
+| `full-time-cv-econ-ai.pdf` | `part-time-cv-econ-ai.pdf` | Economics / AI |
+| `full-time-cv-genetics.pdf` | `part-time-cv-genetics.pdf` | Statistical genetics / scientific computing |
+| `full-time-cv-quant.pdf` | `part-time-cv-quant.pdf` | Quantitative research |
 
 ## Verify automatic inclusion
 
-Run `python3 CV/check_profiles.py` from the repository root. It builds all five profiles in a temporary copy with an extra paper and software project, checks that both appear exactly once, and checks that all profiles retain the same bibliography entries. It does not modify your real bibliography.
+Run `python3 CV/check_profiles.py` from the repository root. It builds all 10 outputs in a temporary copy with an extra paper and software project, checks that both appear exactly once, verifies graduation dates and prefixed filenames, and checks that all outputs retain the same bibliography entries. It does not modify your real bibliography.
